@@ -1,0 +1,78 @@
+:root {
+  --bg1: #081524;
+  --bg2: #153955;
+  --panel: rgba(8, 23, 41, 0.86);
+  --line: #345f88;
+  --text: #e3f3ff;
+  --muted: #9eb9d5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  font-family: "Manrope", "Avenir Next", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 14% 10%, #255f92 0, transparent 35%),
+    radial-gradient(circle at 84% 92%, #2a445f 0, transparent 30%),
+    linear-gradient(156deg, var(--bg1), var(--bg2));
+}
+.app {
+  width: min(980px, 96vw);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  padding: 16px;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.35);
+}
+h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.4vw, 2rem); }
+p { margin: 0 0 12px; color: var(--muted); }
+.ui { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+input, textarea, button, select {
+  border: 1px solid #3b719e;
+  background: #0d1f37;
+  color: var(--text);
+  border-radius: 9px;
+  padding: 8px;
+}
+textarea {
+  width: 100%;
+  min-height: 120px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+button { cursor: pointer; background: linear-gradient(180deg, #1f4f7c, #16395e); font-weight: 700; }
+.out-wrap { border: 1px solid var(--line); border-radius: 10px; background: #091930; padding: 8px; }
+.out { margin: 0; min-height: 95px; white-space: pre-wrap; word-break: break-word; color: #cfe8ff; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  width: 100%;
+}
+.node {
+  aspect-ratio: 1;
+  border: 1px solid #2d547a;
+  border-radius: 4px;
+  background: #10243d;
+  color: #0b1b31;
+  font-size: 0.7rem;
+}
+.node.a { background: #ffb86b; }
+.node.b { background: #79d6ff; }
+.node.c { background: #91f3b3; }
+.node.d { background: #ffc2e2; }
+.canvas-wrap {
+  width: 100%;
+  border: 1px solid #2d547a;
+  border-radius: 10px;
+  background: #081728;
+  overflow: hidden;
+}
+canvas {
+  width: 100%;
+  height: 320px;
+  display: block;
+}
